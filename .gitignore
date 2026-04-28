@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+.env
+windsurf_deployment.yaml
+
+# Local Netlify folder
+.netlify

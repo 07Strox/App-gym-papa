@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitTrack — Rutina de Ejercicios</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="app-shell font-sans min-h-screen">
+
+  <!-- Header -->
+  <header class="glass-header sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 bg-gradient-to-br from-slate-900 via-blue-700 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg">
+          <i class="fa-solid fa-dumbbell text-white text-lg"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-extrabold text-slate-950 leading-tight tracking-tight">FitTrack</h1>
+          <p class="text-xs text-slate-500">Entrenamiento seguro y guiado</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-2 bg-gray-100 rounded-lg px-3 py-1.5 text-sm text-gray-600">
+          <i class="fa-solid fa-user-circle text-gray-400"></i>
+          <span>54 años · 1.73m · Masculino</span>
+        </div>
+        <div class="flex items-center gap-1 bg-gray-900 text-white rounded-lg px-3 py-1.5 text-sm">
+          <i class="fa-brands fa-apple"></i>
+          <span class="hidden sm:inline">Watch</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="desktop-tabs bg-white/80 border-b shadow-sm backdrop-blur">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="flex gap-1 overflow-x-auto py-2 scrollbar-hide" id="tabContainer"></div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 pt-5 pb-28 sm:py-7" id="mainContent"></main>
+
+  <nav class="mobile-bottom-nav" id="mobileTabContainer"></nav>
+
+  <!-- Exercise Demo Modal -->
+  <div id="demoModal" class="modal-overlay fixed inset-0 bg-black/50 z-50 hidden items-end sm:items-center justify-center sm:p-4">
+    <div class="bg-white rounded-t-[2rem] sm:rounded-[2rem] max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl" id="demoModalContent"></div>
+  </div>
+
+  <!-- Workout Log Modal -->
+  <div id="logModal" class="modal-overlay fixed inset-0 bg-black/50 z-50 hidden items-end sm:items-center justify-center sm:p-4">
+    <div class="bg-white rounded-t-[2rem] sm:rounded-[2rem] max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl p-5 sm:p-6" id="logModalContent"></div>
+  </div>
+
+  <!-- Inactivity Alert Modal -->
+  <div id="alertModal" class="modal-overlay fixed inset-0 bg-black/60 z-[55] hidden items-center justify-center p-4">
+    <div class="bg-white rounded-[2rem] max-w-md w-full overflow-hidden shadow-2xl" id="alertModalContent"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[60] hidden">
+    <div class="bg-gray-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm">
+      <i class="fa-solid fa-circle-check text-green-400"></i>
+      <span id="toastMsg"></span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
